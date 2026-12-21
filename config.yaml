@@ -1,0 +1,32 @@
+name: DraftGuard
+version: "0.1.0"
+slug: draftguard
+description: Контроль открытых окон, приглушение радиаторов и оценка теплопотерь
+arch:
+  - amd64
+  - aarch64
+init: false
+map:
+  - data:rw
+ports:
+  8088/tcp: 8088
+ports_description:
+  8088/tcp: Веб-панель с кругами комнат
+options:
+  ha_url: "http://homeassistant:8123"
+  ha_token: ""
+  poll_interval_sec: 15
+  dry_run: true
+  outdoor_disable_temp: 18.0
+  recover_delay_sec: 90
+  alert_cooldown_sec: 900
+  rooms_json: '{"living_room":{"windows":["binary_sensor.window_living_left"],"climates":[],"indoor_temp":"sensor.aqara_living_temp","outdoor_temp":"sensor.weather_outdoor_temperature","debounce_sec":45,"vent_target_temp":12.0,"warn_after_min":15,"loss_k_w_per_c":28.0,"vent_multiplier":1.25,"energy_price_eur_kwh":0.35}}'
+schema:
+  ha_url: str
+  ha_token: str
+  poll_interval_sec: int(5,3600)
+  dry_run: bool
+  outdoor_disable_temp: float
+  recover_delay_sec: int(0,3600)
+  alert_cooldown_sec: int(0,86400)
+  rooms_json: str
